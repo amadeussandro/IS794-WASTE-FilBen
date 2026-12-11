@@ -1,0 +1,5 @@
+tensorflow==2.21.0
+gradio>=5.0.0
+numpy>=1.26.0
+pillow>=10.0.0
+matplotlib>=3.8.0

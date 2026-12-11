@@ -1,0 +1,14 @@
+Temuan,Bukti (dihitung),Keputusan untuk pemodelan
+Ketidakseimbangan kelas,rasio 2.40 (organik vs kain); baseline mayoritas 20.6%,"bobot kelas; laporkan macro-F1 dan recall per kelas, bukan akurasi saja"
+Kehilangan data yang tidak merata saat pengumpulan,kain dibuang 63% vs organik 30%,kumpulkan lebih banyak foto untuk kelas terlemah; harapkan recall terendah di sana
+Kain ambigu (sintetis seperti poliester ≈ plastik),penolakan kain tertinggi; batas kain–plastik kabur secara bahan,pertahankan kelas kain sebagai temuan eksplorasi; analisis confusion kain–plastik; tulis aturan pelabelan
+Resolusi heterogen,31.7% foto < 224 px; efek kelas pada ukuran: sedang,"resize ke 224×224, augmentasi random crop/zoom, periksa jalan pintas"
+Distorsi rasio aspek,62% lanskap / 20% potret; efek kelas sedang,baseline: resize biasa; percobaan: padding letterbox
+Variasi pencahayaan kuat,"efek kelas kecerahan dapat diabaikan; ekstrem: kardus (terang), logam (gelap)","jitter kecerahan/kontras, tanpa normalisasi per kelas"
+Ketajaman miring,skewness 2.6; noise blur,transformasi log bila dipakai sebagai fitur; augmentasi blur ringan
+Warna informatif tetapi tidak menentukan,efek kelas warna kecil,jitter hue/saturasi; jalankan ablasi grayscale
+Komposisi sumber berbeda antarkelas,porsi sumber dalam satu kelas: asli (Openverse) 21% (kertas) sampai 42% (kaca); Commons 6% (kain) sampai 40% (logam); Google Images 25% (kaca) sampai 68% (kain); Cramér's V 0.25; tebakan dari sumber saja macro-F1 0.14,"jangan masukkan kolom part ke model; laporkan skor uji per sumber (asli, Commons, Google Images)"
+Pemusatan sumber dan lisensi,"Google Images ±48%; NC ±32%, ND ±15% (bagian asli: perkiraan dari catatan; Google Images: tidak tercatat)",anggap akurasi uji optimistis; tambah foto ponsel nyata; jaga atribusi
+Citra tidak relevan lolos aturan teknis,"1246 citra dibuang uji relevansi (orang 92, bukan sampah lain 452, grayscale 63, manual 639)",pertahankan uji relevansi sebelum pelatihan; saring sumber baru dengan cara yang sama; label yang bersih menentukan batas atas kinerja
+Fitur sederhana memberi batas bawah,"baseline warna akurasi 36.2%, macro-F1 0.35; macro-F1 hanya-ukuran 0.36","CNN harus jelas mengalahkan ini; bandingkan untuk membuktikan ia belajar material, bukan warna atau ukuran"
+Data uji kecil,"160 citra uji, 14 pada kelas terkecil",cross-validation; interval kepercayaan; jangan menafsirkan selisih ±3 poin secara berlebihan
